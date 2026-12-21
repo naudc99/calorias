@@ -81,6 +81,30 @@
      "type": "image/png"
     }
    ]
+  },
+  {
+   "name": "Escanear código de barras",
+   "short_name": "Escanear",
+   "url": "/?scan=1",
+   "icons": [
+    {
+     "src": "icon-maskable-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Beber un vaso de agua",
+   "short_name": "+ Vaso de agua",
+   "url": "/?agua=1",
+   "icons": [
+    {
+     "src": "icon-maskable-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
   }
  ]
 }
