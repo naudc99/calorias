@@ -683,6 +683,17 @@ main[data-view="hoy"]>.top,main[data-view="comidas"]>.top{display:none!important
  .meal li small i{padding:2px 6px!important;font-size:11px!important}.meal li small{gap:4px!important}}
 .lvlchip.thm{margin-left:8px;padding:7px 10px;background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important;font-size:16px}
 </style>
+<style id="skin35">
+.systat{margin:12px 0 4px;padding:12px 14px;border-radius:14px;font-size:14px;line-height:1.45;border:1px solid var(--line);background:var(--surface)}
+.systat.ok{border-color:color-mix(in srgb,var(--g1) 55%,transparent);background:color-mix(in srgb,var(--g1) 12%,var(--surface))}
+.systat.err{border-color:#f43f5e;background:color-mix(in srgb,#f43f5e 12%,var(--surface))}
+.systat.err::before{content:"⚠️ "}
+.systat.busy::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;border-radius:50%;border:2px solid var(--g1);border-right-color:transparent;vertical-align:-1px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.syuser{display:flex;align-items:center;gap:12px;margin:12px 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--g1) 10%,var(--surface));border:1px solid var(--line)}
+.syuser span{font-size:22px}.syuser b{display:block;font-size:14px;word-break:break-all}.syuser small{color:var(--mute);font-size:12.5px}
+[data-sy].busy{opacity:.6}
+</style>
 </head>
 <body>
 <main data-view="hoy">
@@ -817,13 +828,20 @@ main[data-view="hoy"]>.top,main[data-view="comidas"]>.top{display:none!important
   <details data-pg="bib">
     <summary>☁️ Sincronización (Supabase)</summary>
     <p class="hint" style="margin-top:10px">Guarda tus datos en tu propia cuenta de Supabase para usarlos en varios dispositivos o al cambiar de móvil. Los pasos de configuración están en el archivo supabase-setup.sql.</p>
-    <label class="gl" style="margin-top:10px">Dirección del proyecto<input id="sburl" placeholder="https://xxxx.supabase.co" autocomplete="off" inputmode="url"></label>
-    <label class="gl" style="margin-top:10px">Clave pública (publishable, empieza por sb_publishable_)<input id="sbkey" type="password" autocomplete="off" placeholder="sb_publishable_…"></label>
-    <label class="gl" style="margin-top:10px">Correo<input id="sbmail" type="email" autocomplete="email"></label>
-    <label class="gl" style="margin-top:10px">Contraseña<input id="sbpass" type="password" autocomplete="current-password"></label>
-    <div class="tpl" style="margin-top:12px"><button class="go" data-sy="in" style="flex:1">Iniciar sesión</button><button class="btn2" data-sy="up">Crear cuenta</button></div>
-    <div class="tpl"><button class="btn2" data-sy="now" style="flex:1">Sincronizar ahora</button><button class="btn2" data-sy="out">Cerrar sesión</button></div>
-    <p class="hint" id="symsg"></p>
+    <div id="systat" class="systat" role="status" aria-live="polite" hidden></div>
+    <div id="syon" hidden>
+      <div class="syuser"><span>☁️</span><div><b id="syuser"></b><small id="sylast"></small></div></div>
+      <div class="tpl"><button class="go" data-sy="now" style="flex:1">Sincronizar ahora</button><button class="btn2" data-sy="out">Cerrar sesión</button></div>
+    </div>
+    <div id="syoff">
+      <label class="gl" style="margin-top:10px">Dirección del proyecto<input id="sburl" placeholder="https://xxxx.supabase.co" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url"></label>
+      <label class="gl" style="margin-top:10px">Clave pública (empieza por sb_publishable_)<input id="sbkey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sb_publishable_…"></label>
+      <label class="gl" style="margin-top:10px">Correo<input id="sbmail" type="email" autocomplete="email" autocapitalize="off"></label>
+      <label class="gl" style="margin-top:10px">Contraseña (mínimo 6 caracteres)<input id="sbpass" type="password" autocomplete="current-password"></label>
+      <div class="tpl" style="margin-top:12px"><button class="go" data-sy="in" style="flex:1">Iniciar sesión</button><button class="btn2" data-sy="up">Crear cuenta</button></div>
+      <p class="hint" style="margin-top:6px">La primera vez pulsa «Crear cuenta». En otros móviles o navegadores, «Iniciar sesión» con el mismo correo.</p>
+    </div>
+    <p class="hint" id="symsg" hidden></p>
     <p class="hint">La clave pública no es secreta: tus datos los protege la cuenta. La contraseña no se guarda; sí la sesión, en este navegador.</p>
   </details>
   <details data-pg="bib">
@@ -841,7 +859,7 @@ main[data-view="hoy"]>.top,main[data-view="comidas"]>.top{display:none!important
     <p class="hint" id="stinfo"></p>
     <div id="snaps"></div>
   </details>
-  <p class="hint" data-pg="bib" style="text-align:center;margin-top:18px">Mi diario · versión 33</p>
+  <p class="hint" data-pg="bib" style="text-align:center;margin-top:18px">Mi diario · versión 34</p>
 </main>
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Añadir alimento"><div class="sp"><div class="shd"><button class="btn2" id="sback" data-sb="1" aria-label="Atrás">←</button><strong id="stitle"></strong><button class="btn2" data-sx="1" aria-label="Cerrar">✕</button></div><div id="sbody"></div></div></div>
 <nav id="tabs" aria-label="Navegación"><button data-sc="hoy" class="on"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><span>Hoy</span></button><button data-sc="comidas"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span>Diario</span></button><button data-sc="progreso"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><path d="M6.5 16v-4M11 16V8.5M15.5 16v-6M20 16V5"/></svg><span>Progreso</span></button><button data-sc="logros"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg><span>Logros</span></button><button data-sc="bib"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h3.5v15H5zM10.5 4.5H14v15h-3.5z"/><path d="m16 5.5 3.2-.8 2.6 14.1-3.2.7z"/></svg><span>Biblioteca</span></button></nav>
@@ -1182,6 +1200,7 @@ $("offgo").onclick=async()=>{
   }catch(e){$("offres").innerHTML='<p class="empty">No se pudo conectar con Open Food Facts.</p>'}
 };
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+addEventListener("unhandledrejection",e=>{const m=String(e.reason&&e.reason.message||e.reason||"");if(m)toast("⚠️ Algo ha fallado: "+m.slice(0,120))});
 let swNew=null,swGo=false;
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
   navigator.serviceWorker.addEventListener("controllerchange",()=>{if(swGo){swGo=false;location.reload()}});
@@ -1651,26 +1670,46 @@ function syKey(k){return /^cm:(goals|custom|data|tpls|meals|game|fav|lastg|recen
 let sy=load("cm:sy",{url:"",key:"",mail:"",ses:null,remote:null,dirty:false,dv:0,last:0}),syApplying=false,syBusy=false,syT=null;
 function sySave(){try{localStorage.setItem("cm:sy",JSON.stringify(sy))}catch(e){}}
 function syDirty(){if(syApplying)return;try{if(!sy.ses)return;sy.dirty=true;sy.dv=(sy.dv||0)+1;sySave();clearTimeout(syT);syT=setTimeout(syNow,3500);cloud()}catch(e){}}
-function syMsg(t){const m=$("symsg");if(m)m.textContent=t;cloud()}
+function syMsg(t,k){const m=$("systat");if(m){m.hidden=false;m.className="systat "+(k||(/✓/.test(t)?"ok":/…$/.test(t)?"busy":"info"));m.textContent=t}const o=$("symsg");if(o)o.textContent=t;cloud();syUI()}
+function syErr(t){syMsg(t,"err");toast("⚠️ "+t)}
+function syUI(){const on=!!sy.ses,a=$("syon"),b=$("syoff");if(!a||!b)return;a.hidden=!on;b.hidden=on;if(on){$("syuser").textContent=sy.mail?`Conectado como ${sy.mail}`:"Sesión iniciada";$("sylast").textContent=sy.last?`Última sincronización: ${new Date(sy.last).toLocaleString("es-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}`:"Aún sin sincronizar"}}
+function syBtns(dis){document.querySelectorAll("[data-sy]").forEach(b=>{b.disabled=dis;b.classList.toggle("busy",dis)})}
+async function fx(u,o,ms=15000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(u,{...o,signal:c.signal})}catch(e){if(e.name==="AbortError")throw new Error("TIMEOUT");throw new Error("NET")}finally{clearTimeout(t)}}
+function syNorm(u){u=(u||"").trim();if(!u)return"";const d=u.match(/supabase\.com\/dashboard\/project\/([a-z0-9]{10,})/i);if(d)return`https://${d[1]}.supabase.co`;if(!/^https?:\/\//i.test(u))u="https://"+u;try{const x=new URL(u);return x.origin.replace(/^http:/,"https:")}catch(e){return u}}
+function syKeyCheck(k){if(!k)return"Pega la clave pública del proyecto.";if(/^sb_secret_/.test(k))return"Has pegado la clave SECRETA. No la uses aquí: copia la «Publishable key» (sb_publishable_…) y, por seguridad, borra o regenera la secreta en Supabase.";if(/^eyJ/.test(k)){try{const r=JSON.parse(atob(k.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).role;if(r==="service_role")return"Has pegado la clave service_role, que da acceso total. Usa la «Publishable key» (sb_publishable_…).";}catch(e){}return""}if(!/^sb_publishable_/.test(k))return"Esa clave no parece la pública. Debe empezar por sb_publishable_ (Settings › API Keys).";return""}
+function syExplain(e){const m=String(e&&e.message||e);
+  if(m==="TIMEOUT")return"Supabase no responde. Puede que el proyecto esté pausado (entra en supabase.com y pulsa «Resume project») o que no tengas conexión.";
+  if(m==="NET")return navigator.onLine===false?"No tienes conexión a internet.":"No se pudo conectar con esa dirección. Revisa la «Dirección del proyecto» (https://xxxx.supabase.co).";
+  if(/invalid login credentials/i.test(m))return"Correo o contraseña incorrectos. Si aún no tienes cuenta, pulsa «Crear cuenta».";
+  if(/already (been )?registered|already exists/i.test(m))return"Ya existe una cuenta con ese correo. Pulsa «Iniciar sesión».";
+  if(/email not confirmed/i.test(m))return"Ese correo no está confirmado. Abre el enlace que te envió Supabase, o desactiva «Confirm email» en Authentication › Sign In / Providers › Email.";
+  if(/signups? not allowed|signup.*disabled/i.test(m))return"El registro está desactivado en tu proyecto. Actívalo en Authentication › Sign In / Providers › Email.";
+  if(/invalid api key|no api key|apikey/i.test(m))return"La clave pública no es válida para este proyecto. Cópiala de nuevo en Settings › API Keys.";
+  if(/rate limit|too many/i.test(m))return"Demasiados intentos seguidos. Espera unos minutos y vuelve a probar.";
+  if(/invalid format|validate email|invalid email/i.test(m))return"El correo no es válido.";
+  if(/password/i.test(m)&&/(6|least|weak|short)/i.test(m))return"La contraseña es demasiado corta o débil. Usa al menos 6 caracteres.";
+  if(/^HTTP 404/.test(m))return"Esa dirección no responde como un proyecto de Supabase. Revisa la «Dirección del proyecto».";
+  if(/^HTTP 5\d\d/.test(m))return"Supabase ha dado un error del servidor. Puede que el proyecto esté pausado o reiniciándose; prueba en unos minutos.";
+  return"Error de Supabase: "+m}
 function cloud(){const b=$("cl");if(!b)return;if(!sy.ses){b.hidden=true;return}b.hidden=false;b.textContent=syBusy?"☁️ …":sy.dirty?"☁️ ●":"☁️ ✓"}
 function syInit(){
-  $("sburl").value=sy.url||"";$("sbkey").value=sy.key||"";$("sbmail").value=sy.mail||"";cloud();
-  document.addEventListener("input",e=>{if(e.target.id==="sburl"||e.target.id==="sbkey"){sy.url=$("sburl").value.trim().replace(/\/+$/,"");sy.key=$("sbkey").value.trim();sySave()}});
+  $("sburl").value=sy.url||"";$("sbkey").value=sy.key||"";$("sbmail").value=sy.mail||"";cloud();syUI();
+  document.addEventListener("input",e=>{if(e.target.id==="sburl"||e.target.id==="sbkey"){sy.url=syNorm($("sburl").value);sy.key=$("sbkey").value.trim();sySave()}});
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&sy.ses)syNow()});
   window.addEventListener("online",()=>{if(sy.ses)syNow()});
   if(sy.ses)setTimeout(syNow,800)}
 async function syAuth(path,body,q){
-  const res=await fetch(`${sy.url}/auth/v1/${path}${q||""}`,{method:"POST",headers:{apikey:sy.key,"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const res=await fx(`${sy.url}/auth/v1/${path}${q||""}`,{method:"POST",headers:{apikey:sy.key,"Content-Type":"application/json"},body:JSON.stringify(body)});
   const j=await res.json().catch(()=>({}));
-  if(!res.ok)throw new Error(j.error_description||j.msg||j.message||"Error "+res.status);return j}
+  if(!res.ok)throw new Error(j.error_description||j.msg||j.message||j.error||("HTTP "+res.status));return j}
 function sySes(j){sy.ses={at:j.access_token,rt:j.refresh_token,exp:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),uid:(j.user||{}).id||(sy.ses&&sy.ses.uid)};sySave()}
 async function syTok(){
   if(!sy.ses)throw new Error("Inicia sesión primero.");
   if(Date.now()/1000>sy.ses.exp-60){const j=await syAuth("token",{refresh_token:sy.ses.rt},"?grant_type=refresh_token");sySes(j)}
   return sy.ses.at}
 async function syRest(method,qs,body,extra){
-  const t=await syTok(),res=await fetch(`${sy.url}/rest/v1/diario${qs}`,{method,headers:{apikey:sy.key,Authorization:"Bearer "+t,"Content-Type":"application/json",...(extra||{})},body:body?JSON.stringify(body):undefined});
-  if(!res.ok){let m="";try{m=(await res.json()).message}catch(e){}throw new Error(res.status===404?"La tabla «diario» no existe: ejecuta el archivo supabase-setup.sql.":res.status===401?"La sesión ha caducado. Inicia sesión de nuevo.":`Error ${res.status}. ${m}`)}
+  const t=await syTok(),res=await fx(`${sy.url}/rest/v1/diario${qs}`,{method,headers:{apikey:sy.key,Authorization:"Bearer "+t,"Content-Type":"application/json",...(extra||{})},body:body?JSON.stringify(body):undefined});
+  if(!res.ok){let m="";try{m=(await res.json()).message||""}catch(e){}throw new Error(res.status===404||/relation .*diario.* does not exist|could not find the table/i.test(m)?"La tabla «diario» no existe todavía. En Supabase abre SQL Editor, pega el archivo supabase-setup.sql y pulsa Run.":res.status===401||/jwt expired/i.test(m)?"La sesión ha caducado. Cierra sesión y vuelve a iniciarla.":res.status===403?"Supabase no deja guardar: faltan los permisos de la tabla. Vuelve a ejecutar supabase-setup.sql.":`Error ${res.status}${m?": "+m:""}`)}
   return res.json().catch(()=>null)}
 async function syPush(uid){
   const ts=new Date().toISOString(),v0=sy.dv;
@@ -1679,11 +1718,13 @@ async function syPush(uid){
   syMsg("Sincronizado ✓ "+new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}))}
 async function syPull(uid){
   const rows=await syRest("GET",`?select=data,updated_at&user_id=eq.${uid}`),r=rows&&rows[0];
-  if(!r||!validBackup(r.data)){syMsg("Los datos de la nube no son válidos. No se ha cambiado nada.");return}
+  if(!r||!validBackup(r.data)){syMsg("Los datos de la nube no son válidos. No se ha cambiado nada.","err");return}
   snapTake("antes de sincronizar");syApplying=true;try{applyObj(r.data,false)}finally{syApplying=false}
   sy.remote=r.updated_at;sy.dirty=false;sy.last=Date.now();sySave();syMsg("Datos de la nube cargados ✓")}
 async function syNow(manual){
-  if(!sy.ses||syBusy)return;syBusy=true;cloud();
+  if(!sy.ses){if(manual)syErr("Inicia sesión primero.");return}
+  if(syBusy){if(manual)syMsg("Ya se está sincronizando…","busy");return}
+  syBusy=true;cloud();if(manual)syMsg("Sincronizando…","busy");
   try{
     const uid=sy.ses.uid,rows=await syRest("GET",`?select=updated_at&user_id=eq.${uid}`),has=rows&&rows[0];
     const local=Object.keys(data).some(d=>dayItems(d).length)||custom.length>0;
@@ -1691,8 +1732,8 @@ async function syNow(manual){
     else if(sy.remote&&has.updated_at===sy.remote){if(sy.dirty)await syPush(uid);else syMsg("Todo está sincronizado ✓")}
     else if(!sy.dirty&&(!local||sy.remote))await syPull(uid);
     else syConflict();
-  }catch(e){syMsg(/fetch|network|load failed/i.test(e.message)?"Sin conexión. Se sincronizará más tarde.":e.message)}
-  finally{syBusy=false;cloud()}}
+  }catch(e){const t=e.message==="NET"||e.message==="TIMEOUT"?(manual?syExplain(e):"Sin conexión con Supabase. Se sincronizará más tarde."):/^(La |Supabase|Error|Inicia)/.test(e.message)?e.message:syExplain(e);manual?syErr(t):syMsg(t,"err")}
+  finally{syBusy=false;cloud();syUI()}}
 function syConflict(){sh={mi:0,view:"syn",tab:"hist",q:"",food:null,edit:null,from:"menu",list:[],off:[]};$("sheet").classList.add("open");document.body.style.overflow="hidden";renderSheet();syMsg("Hay datos distintos en la nube y aquí: elige cuáles usar.")}
 async function syResolve(c){
   closeSheet();syBusy=true;cloud();
@@ -1702,24 +1743,30 @@ async function syResolve(c){
     else if(c==="cloud")await syPull(uid);
     else{const rows=await syRest("GET",`?select=data,updated_at&user_id=eq.${uid}`),r=rows&&rows[0];
       if(r&&validBackup(r.data)){snapTake("antes de fusionar");syApplying=true;try{applyObj(r.data,true)}finally{syApplying=false}sy.remote=r.updated_at;await syPush(uid)}}
-  }catch(e){syMsg(e.message)}finally{syBusy=false;cloud()}}
+  }catch(e){syErr(/^(La |Supabase|Error)/.test(e.message)?e.message:syExplain(e))}finally{syBusy=false;cloud();syUI()}}
 async function syAct(a){
+  if(a==="out"){sy.ses=null;sy.remote=null;sy.dirty=false;sySave();syMsg("Sesión cerrada. Tus datos siguen guardados en este dispositivo.","info");toast("Sesión cerrada");return}
+  if(a==="now"){await syNow(true);return}
+  const url=syNorm($("sburl").value),key=$("sbkey").value.trim(),e=$("sbmail").value.trim(),p=$("sbpass").value;
+  if(!url){syErr("Escribe la dirección del proyecto (https://xxxx.supabase.co). La ves en Supabase con el botón «Connect».");return}
+  if(!/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(url)){syErr("La dirección del proyecto no es válida. Debe ser como https://xxxx.supabase.co");return}
+  if(/supabase\.com$/i.test(new URL(url).hostname)){syErr("Esa es la dirección del panel, no la del proyecto. Debe ser como https://xxxx.supabase.co (botón «Connect»).");return}
+  const kerr=syKeyCheck(key);if(kerr){syErr(kerr);return}
+  if(!e){syErr("Escribe tu correo.");return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){syErr("El correo no es válido.");return}
+  if(p.length<6){syErr("La contraseña debe tener al menos 6 caracteres.");return}
+  $("sburl").value=url;sy.url=url;sy.key=key;sySave();
+  syBtns(true);syMsg(a==="up"?"Creando tu cuenta…":"Iniciando sesión…","busy");
   try{
-    if(a==="out"){sy.ses=null;sy.remote=null;sy.dirty=false;sySave();syMsg("Sesión cerrada. Tus datos siguen en este dispositivo.");return}
-    sy.url=$("sburl").value.trim().replace(/\/+$/,"");sy.key=$("sbkey").value.trim();sySave();
-    if(!/^https:\/\/[^\s/]+$/.test(sy.url)){syMsg("Escribe la dirección del proyecto, con https://.");return}
-    if(!sy.key){syMsg("Pega la clave pública.");return}
-    if(a==="in"||a==="up"){
-      const e=$("sbmail").value.trim(),p=$("sbpass").value;
-      if(!e||p.length<6){syMsg("Escribe tu correo y una contraseña de al menos 6 caracteres.");return}
-      syMsg("Conectando…");
-      const j=a==="in"?await syAuth("token",{email:e,password:p},"?grant_type=password"):await syAuth("signup",{email:e,password:p});
-      if(!j.access_token){syMsg("Cuenta creada. Confírmala desde el enlace que te llegará al correo y luego inicia sesión.");return}
-      sy.mail=e;sySes(j);$("sbpass").value="";
-    }
-    if(!sy.ses){syMsg("Inicia sesión primero.");return}
-    await syNow(true)
-  }catch(e){syMsg(/fetch|network|load failed/i.test(e.message)?"No se pudo conectar. Revisa la dirección y tu conexión.":e.message)}}
+    const j=a==="in"?await syAuth("token",{email:e,password:p},"?grant_type=password"):await syAuth("signup",{email:e,password:p});
+    if(!j.access_token){
+      if(a==="up"&&j.user&&Array.isArray(j.user.identities)&&!j.user.identities.length){syErr("Ya existe una cuenta con ese correo. Pulsa «Iniciar sesión».");return}
+      syMsg("Cuenta creada, pero Supabase pide confirmar el correo. Abre el enlace que te ha enviado y luego pulsa «Iniciar sesión». (Para evitarlo, desactiva «Confirm email» en Authentication › Sign In / Providers › Email.)","info");toast("Revisa tu correo para confirmar la cuenta");return}
+    sy.mail=e;sySes(j);$("sbpass").value="";
+    syMsg(a==="up"?"✓ Cuenta creada y sesión iniciada. Sincronizando…":"✓ Sesión iniciada. Sincronizando…","ok");toast(a==="up"?"✓ Cuenta creada":"✓ Sesión iniciada");
+  }catch(err){syErr(syExplain(err));return}
+  finally{syBtns(false)}
+  await syNow(true)}
 goals=Object.assign(goals,load("cm:goals",{}));custom=load("cm:custom",[]);data=load("cm:data",{});tpls=load("cm:tpls",[]);recent=load("cm:recent",[]);MEALS=load("cm:meals",MEALS);
 {const th=$("theme"),cl=$("cl");if(th&&cl){cl.after(th);th.className="lvlchip thm"}}
 renderGoals();renderMine();renderMeas();render();setView("hoy");snapAuto();syInit();netShow();instShow();
