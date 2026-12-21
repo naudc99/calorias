@@ -702,6 +702,11 @@ main[data-view="hoy"]>.top,main[data-view="comidas"]>.top{display:none!important
 @keyframes micp{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--g1) 55%,transparent)}50%{box-shadow:0 0 0 10px transparent}}
 .qgh{margin:10px 0 4px;padding:9px 12px;border-radius:12px;font-size:13.5px;background:color-mix(in srgb,var(--g1) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--g1) 35%,transparent)}
 </style>
+<style id="skin37">
+.offst{margin:10px 0 0}
+.offst.err{padding:10px 12px;border-radius:12px;border:1px solid #f43f5e;background:color-mix(in srgb,#f43f5e 10%,var(--surface));color:var(--ink)}
+.offst.busy::before{content:"";display:inline-block;width:11px;height:11px;margin-right:8px;border-radius:50%;border:2px solid var(--g1);border-right-color:transparent;vertical-align:-1px;animation:spin .8s linear infinite}
+</style>
 </head>
 <body>
 <main data-view="hoy">
@@ -867,7 +872,7 @@ main[data-view="hoy"]>.top,main[data-view="comidas"]>.top{display:none!important
     <p class="hint" id="stinfo"></p>
     <div id="snaps"></div>
   </details>
-  <p class="hint" data-pg="bib" style="text-align:center;margin-top:18px">Mi diario · versión 35</p>
+  <p class="hint" data-pg="bib" style="text-align:center;margin-top:18px">Mi diario · versión 36</p>
 </main>
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Añadir alimento"><div class="sp"><div class="shd"><button class="btn2" id="sback" data-sb="1" aria-label="Atrás">←</button><strong id="stitle"></strong><button class="btn2" data-sx="1" aria-label="Cerrar">✕</button></div><div id="sbody"></div></div></div>
 <nav id="tabs" aria-label="Navegación"><button data-sc="hoy" class="on"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><span>Hoy</span></button><button data-sc="comidas"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span>Diario</span></button><button data-sc="progreso"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><path d="M6.5 16v-4M11 16V8.5M15.5 16v-6M20 16V5"/></svg><span>Progreso</span></button><button data-sc="logros"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg><span>Logros</span></button><button data-sc="bib"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h3.5v15H5zM10.5 4.5H14v15h-3.5z"/><path d="m16 5.5 3.2-.8 2.6 14.1-3.2.7z"/></svg><span>Biblioteca</span></button></nav>
@@ -1055,7 +1060,7 @@ document.addEventListener("click",e=>{
   else if(d.st){sh.tab=d.st;renderSheet()}
   else if(d.pick!==undefined){pickFood(sh.list[+d.pick])}
   else if(d.poff!==undefined){const o=sh.off[+d.poff];saveFood(o);pickFood(o)}
-  else if(d.soff){sOff()}
+  else if(d.soff){sOff(true)}
   else if(d.ug2){$("sg").value=d.ug2;updPrev()}
   else if(d.fav){const n=sh.food.n;fav=fav.includes(n)?fav.filter(x=>x!==n):[n,...fav];save("cm:fav",fav);t.textContent=fav.includes(n)?"★":"☆";toast(fav.includes(n)?"Añadido a favoritos":"Quitado de favoritos")}
   else if(d.stp){const e=$("sg");e.value=Math.max(0,(parseFloat(e.value)||0)+ +d.stp);updPrev();if($("mu")){$("mu").value="";$("mc").value=""}}
@@ -1098,9 +1103,9 @@ document.addEventListener("click",e=>{
   else if(d.sc){setView(d.sc)}
   else if(d.offadd){const o=offList[+d.offadd];saveFood(o);toast("Guardado: "+o.n)}
   else if(d.scan){const f=t.closest("form");openScan(async code=>{
-    if(d.scan==="nf"){f.elements.cb.value=code;toast("Buscando en Open Food Facts…");try{const o=await lookup(code);o?prefill(f,o):toast("No está en Open Food Facts. Rellena los valores a mano.")}catch(e){toast("Sin conexión con Open Food Facts.")}return}
+    if(d.scan==="nf"){f.elements.cb.value=code;toast("Buscando en Open Food Facts…");try{const o=await lookup(code);o?prefill(f,o):toast("No está en Open Food Facts. Rellena los valores a mano.")}catch(e){toast(offMsg(e)+" Rellena los valores a mano.")}return}
     let fd=custom.find(x=>x.cb===code);
-    if(!fd){toast("Buscando en Open Food Facts…");try{const o=await lookup(code);if(o){saveFood(o);fd=o;toast("Guardado desde Open Food Facts: "+o.n+". Revisa sus valores.")}}catch(e){toast("Sin conexión con Open Food Facts. Créalo a mano: el código ya queda puesto.")}}
+    if(!fd){toast("Buscando en Open Food Facts…");try{const o=await lookup(code);if(o){saveFood(o);fd=o;toast("Guardado desde Open Food Facts: "+o.n+". Revisa sus valores.")}}catch(e){toast(offMsg(e)+" Créalo a mano: el código ya queda puesto.")}}
     if(!fd){setView("ajustes");const nf=document.querySelector("form.nf");nf.elements.cb.value=code;nf.closest("details").open=true;$("qamsg").textContent=`El código ${code} no está en Open Food Facts. Créalo aquí y se enlazará a ese código.`;nf.scrollIntoView({block:"center"});return}
     f.elements.name.value=fd.n;f._food=fd;f.elements.g.value=fd.pt||100;fill(f);chips(f);f.elements.g.focus()
   })}
@@ -1169,10 +1174,17 @@ function fromOFF(pr,code){
   const nm=(pr.product_name_es||pr.product_name||"Producto "+code).trim(),br=(pr.brands||"").split(",")[0].trim();
   const o={n:br&&!nm.toLowerCase().includes(br.toLowerCase())?nm+" ("+br+")":nm,k:r(+k||0),p:r(v("proteins")),c:r(v("carbohydrates")),f:r(v("fat")),fi:r(v("fiber")),sg:r(v("saturated-fat")),az:r(v("sugars")),sa:r(v("salt")),u:liq?"ml":"g",cb:String(code||""),src:"off"};
   const sv=parseFloat(pr.serving_quantity);if(sv>0)o.pt=sv;return o}
+async function offJSON(url,ext,ms=15000){const c=new AbortController(),t=setTimeout(()=>c.abort("timeout"),ms);if(ext)ext.addEventListener("abort",()=>c.abort("stale"));
+  let res;try{res=await fetch(url,{signal:c.signal})}catch(e){clearTimeout(t);if(ext&&ext.aborted)throw new Error("STALE");if(c.signal.aborted)throw new Error("TIMEOUT");throw new Error(navigator.onLine===false?"OFFLINE":"NET")}
+  clearTimeout(t);let j=null;try{j=await res.json()}catch(e){}
+  if(j&&typeof j==="object"&&(res.ok||res.status===404))return j;
+  throw new Error(res.status===429||res.status>=500||!j?"BUSY":"HTTP "+res.status)}
+function offMsg(e){const m=String(e&&e.message||e);return m==="OFFLINE"?"No tienes conexión a internet.":m==="TIMEOUT"?"Open Food Facts está tardando demasiado en responder.":m==="BUSY"?"Open Food Facts está saturado ahora mismo. Prueba de nuevo en unos segundos.":m==="NET"?"No se pudo contactar con Open Food Facts. Revisa tu conexión.":"Open Food Facts ha dado un error ("+m+")."}
+const offSearchURL=q=>`${OFF}/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=12&fields=code,product_name,product_name_es,brands,nutriments,serving_quantity,serving_size,quantity`;
+const offPick=j=>(j.products||[]).filter(p=>(p.product_name||p.product_name_es)&&p.nutriments&&(p.nutriments["energy-kcal_100g"]!=null||p.nutriments.energy_100g!=null)).map(p=>fromOFF(p,p.code));
 async function lookup(code){
   const C=load("cm:offc",{});if(C[code])return C[code];
-  const res=await fetch(`${OFF}/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_es,brands,nutriments,serving_quantity,serving_size,quantity`);
-  const j=await res.json(),o=j.status===1&&j.product?fromOFF(j.product,code):null;
+  const j=await offJSON(`${OFF}/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_es,brands,nutriments,serving_quantity,serving_size,quantity`),o=j.status===1&&j.product?fromOFF(j.product,code):null;
   if(o){C[code]=o;const ks=Object.keys(C);if(ks.length>200)delete C[ks[0]];save("cm:offc",C)}
   return o}
 function saveFood(o){const i=custom.findIndex(y=>(o.cb&&y.cb===o.cb)||y.n.toLowerCase()===o.n.toLowerCase());i>=0?custom[i]=o:custom.unshift(o);save("cm:custom",custom);renderMine()}
@@ -1206,10 +1218,9 @@ openScan=async function(cb){
 $("offgo").onclick=async()=>{
   const q=$("offq").value.trim();if(!q)return;$("offres").innerHTML='<p class="hint">Buscando…</p>';
   try{
-    const j=await(await fetch(`${OFF}/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=12&fields=code,product_name,product_name_es,brands,nutriments,serving_quantity,serving_size,quantity`)).json();
-    offList=(j.products||[]).filter(p=>(p.product_name||p.product_name_es)&&p.nutriments&&(p.nutriments["energy-kcal_100g"]!=null||p.nutriments.energy_100g!=null)).map(p=>fromOFF(p,p.code));
+    offList=offPick(await offJSON(offSearchURL(q)));
     $("offres").innerHTML=offList.length?`<ul>${offList.map((o,i)=>`<li><div><strong>${esc(o.n)}</strong><small>${o.k} kcal · P ${o.p} · C ${o.c} · G ${o.f} (por 100 ${o.u})</small></div><button class="btn2" data-offadd="${i}">Guardar</button></li>`).join("")}</ul>`:'<p class="empty">Sin resultados.</p>';
-  }catch(e){$("offres").innerHTML='<p class="empty">No se pudo conectar con Open Food Facts.</p>'}
+  }catch(e){$("offres").innerHTML=`<p class="hint offst err">⚠️ ${esc(offMsg(e))}</p>`}
 };
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 addEventListener("unhandledrejection",e=>{const m=String(e.reason&&e.reason.message||e.reason||"");if(m)toast("⚠️ Algo ha fallado: "+m.slice(0,120))});
@@ -1327,7 +1338,7 @@ function sConfirm(){
 function afterNew(n,f){if(!f.closest("#sheet")){nfClose();return}if(sh.editing){sh.editing=false;sh.view="saved";renderSheet();toast("Alimento actualizado");return}pickFood(n)}
 function scanFor(){openScan(async code=>{
   let fd=custom.find(x=>x.cb===code);
-  if(!fd){toast("Buscando en Open Food Facts…");try{const o=await lookup(code);if(o){saveFood(o);fd=o;toast("Guardado desde Open Food Facts: "+o.n+". Revisa sus valores.")}}catch(e){toast("Sin conexión con Open Food Facts. Créalo a mano: el código ya queda puesto.")}}
+  if(!fd){toast("Buscando en Open Food Facts…");try{const o=await lookup(code);if(o){saveFood(o);fd=o;toast("Guardado desde Open Food Facts: "+o.n+". Revisa sus valores.")}}catch(e){toast(offMsg(e)+" Créalo a mano: el código ya queda puesto.")}}
   if(fd){pickFood(fd);return}
   sh.view="add";sh.tab="new";sh.nm="f";renderSheet();document.querySelector("#snew form.nf").elements.cb.value=code;toast("No está en Open Food Facts. Créalo con ese código.")})}
 function renderSheet(){
@@ -1405,7 +1416,7 @@ function qparse(raw){const t=String(raw||"").trim().replace(/\s+/g," ");const U=
   m=t.match(/^(.+?)\s+(\d+(?:[.,]\d+)?)\s*(g|gr|grs|gramos?|ml|mililitros?)$/i);if(m)return{q:m[1],g:num(m[2])};return{q:t,g:null}}
 function renderList(){
   const el=$("slist");if(!el)return;
-  const QP=qparse(sh.q);sh.qg=QP.g>0&&QP.g<=5000?QP.g:null;const q=norm(QP.q),q1=q.length>3&&/s$/.test(q)?q.replace(/e?s$/,""):q,has=x=>!q||norm(x.n).includes(q)||norm(x.n).includes(q1);let L,tail="";
+  const QP=qparse(sh.q);sh.qg=QP.g>0&&QP.g<=5000?QP.g:null;if(sh.offq&&sh.offq!==QP.q.trim()){sh.off=[];sh.offq="";sh.offErr=""}const q=norm(QP.q),q1=q.length>3&&/s$/.test(q)?q.replace(/e?s$/,""):q,has=x=>!q||norm(x.n).includes(q)||norm(x.n).includes(q1);let L,tail="";
   if(sh.view==="saved")L=sortF(custom.filter(has));
   else if(sh.tab==="hist")L=[...new Set([...fav,...(recentM[MEALS[sh.mi]]||[]),...recent])].map(find).filter(Boolean).filter(has);
   else{L=q?foods().filter(has):[];if(L.length>1){const uc=useCount(),sc=f=>(fav.includes(f.n)?100:0)+(norm(f.n).startsWith(q)?50:0)+Math.min(uc[f.n]||0,40);L=L.map((f,i)=>[f,sc(f),i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(x=>x[0])}tail=q?`<button class="btn2 wide" data-soff="1">Buscar «${esc(QP.q.trim())}» en Open Food Facts</button><button class="btn2 wide" data-aiq="1">✨ Estimar «${esc(QP.q.trim())}» con IA</button>`:""}
@@ -1414,14 +1425,18 @@ function renderList(){
   const msg=sh.view==="saved"?"Aún no tienes alimentos guardados. Créalos en «Añadir alimento», pestaña Nuevo.":sh.tab==="search"?(q?"No hay coincidencias.":"Escribe para buscar en tus alimentos guardados. Si no está, búscalo en Open Food Facts o estímalo con IA."):"Aquí aparecerá lo último que añadas.";
   if(sh.view==="add"&&sh.tab==="search"&&q.length>=3&&!L.length&&sh.autoq!==q){clearTimeout(sh._t);sh._t=setTimeout(()=>{if(sh.tab==="search"&&norm(sh.q.trim())===q&&!sh.off.length){sh.autoq=q;sOff()}},700)}
   const pk=sh.view+"|"+sh.tab+"|"+q;if(sh.pgk!==pk){sh.pgk=pk;sh.pg=0}const ps=sh.view==="saved"?MPS:PS;sh.pg=Math.max(0,Math.min(sh.pg||0,Math.ceil(L.length/ps)-1));const o0=sh.pg*ps;
-  el.innerHTML=(sh.qg?`<p class="qgh">⚖️ Cantidad detectada: <b>${sh.qg}</b> (g o ml) · elige el alimento</p>`:"")+(L.length?L.slice(o0,o0+ps).map((f,j)=>{const i=o0+j;return sh.view==="saved"?frowS(f,i):sh.tab==="hist"?frowH(f,i):frow(f,"pick",i)}).join("")+pager(L.length,sh.pg,"data-lp",ps):`<p class="empty">${msg}</p>`)+tail+off+'<p class="hint" id="soffm"></p>'}
-async function sOff(){
-  const q=qparse(sh.q).q.trim();if(!q)return;$("soffm").textContent="Buscando…";
-  try{
-    const j=await(await fetch(`${OFF}/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=12&fields=code,product_name,product_name_es,brands,nutriments,serving_quantity,serving_size,quantity`)).json();
-    sh.off=(j.products||[]).filter(p=>(p.product_name||p.product_name_es)&&p.nutriments&&(p.nutriments["energy-kcal_100g"]!=null||p.nutriments.energy_100g!=null)).map(p=>fromOFF(p,p.code));
-  }catch(e){toast("Sin conexión con Open Food Facts")}
-  renderList();if(!sh.off.length&&$("soffm"))$("soffm").textContent="Sin resultados en Open Food Facts."}
+  el.innerHTML=(sh.qg?`<p class="qgh">⚖️ Cantidad detectada: <b>${sh.qg}</b> (g o ml) · elige el alimento</p>`:"")+(L.length?L.slice(o0,o0+ps).map((f,j)=>{const i=o0+j;return sh.view==="saved"?frowS(f,i):sh.tab==="hist"?frowH(f,i):frow(f,"pick",i)}).join("")+pager(L.length,sh.pg,"data-lp",ps):`<p class="empty">${msg}</p>`)+tail+off+(sh.offErr?`<p class="hint offst err" id="soffm">⚠️ ${esc(sh.offErr)} <button class="btn2" data-soff="1" style="margin-left:6px">Reintentar</button></p>`:'<p class="hint offst" id="soffm"></p>')}
+async function sOff(manual){
+  const q=qparse(sh.q).q.trim();if(!q)return;
+  if(sh.offAc)sh.offAc.abort();const ac=new AbortController();sh.offAc=ac;const me=sh;
+  if($("soffm")){$("soffm").className="hint offst busy";$("soffm").textContent="Buscando en Open Food Facts…"}
+  let err=null,res=[];
+  try{res=offPick(await offJSON(offSearchURL(q),ac.signal))}catch(e){err=e}
+  if(sh!==me||ac.signal.aborted||sh.offAc!==ac||qparse(sh.q).q.trim()!==q)return; // la búsqueda ya cambió: se ignora en silencio
+  sh.offAc=null;
+  if(err){if(err.message==="STALE")return;sh.offErr=offMsg(err);renderList();if(manual)toast("⚠️ "+sh.offErr);return}
+  sh.offErr="";sh.off=res;sh.offq=q;renderList();
+  if(!res.length&&$("soffm")){$("soffm").className="hint offst";$("soffm").textContent="Open Food Facts no tiene resultados para «"+q+"»."}}
 document.addEventListener("input",e=>{if(e.target.id==="sq"){sh.q=e.target.value;renderList()}else if(e.target.id==="sg"){updPrev();if($("mu")){$("mu").value="";$("mc").value=""}}else if(e.target.id==="mc")measApply()});
 let lastG=load("cm:lastg",{});
 const frowS=(f,i)=>`<div class="frow s"><button class="rp" data-pick="${i}"><span class="fe">${fico(f.n)}</span><div><strong>${f.ai?"✨ ":""}${esc(f.n)}</strong><small>${f.k} kcal · P ${f.p} · C ${f.c} · G ${f.f} · por 100 ${f.u||"g"}${tg(f)}</small></div></button><button class="ib" data-sedit="${i}" aria-label="Editar ${esc(f.n)}">✎</button><button class="ib" data-sdel="${i}" aria-label="Borrar ${esc(f.n)}">🗑</button></div>`;
