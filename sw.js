@@ -1,4 +1,4 @@
-const V="diario-v21";
+const V="diario-v27";
 const ZX="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js";
 const PRE=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png"];
 const CDN=["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net"];
@@ -8,8 +8,9 @@ self.addEventListener("install",e=>{
     await Promise.all(PRE.map(u=>c.add(u).catch(()=>{})));
     try{const r=await fetch(new Request(ZX,{mode:"cors"}));if(r.ok)await c.put(ZX,r)}catch(err){} // el escáner funcionará sin conexión
   }));
-  self.skipWaiting();
+  // No se activa sola: la página muestra «Hay una versión nueva» y el usuario decide cuándo actualizar
 });
+self.addEventListener("message",e=>{if(e.data==="skip")self.skipWaiting()});
 self.addEventListener("activate",e=>e.waitUntil(
   caches.keys().then(k=>Promise.all(k.filter(n=>n!==V).map(n=>caches.delete(n)))).then(()=>clients.claim())
 ));
