@@ -1,4 +1,4 @@
-const V="diario-v20";
+const V="diario-v21";
 const ZX="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js";
 const PRE=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png"];
 const CDN=["fonts.googleapis.com","fonts.gstatic.com","cdn.jsdelivr.net"];
