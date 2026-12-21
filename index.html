@@ -707,6 +707,34 @@ main[data-view="hoy"]>.top,main[data-view="comidas"]>.top{display:none!important
 .offst.err{padding:10px 12px;border-radius:12px;border:1px solid #f43f5e;background:color-mix(in srgb,#f43f5e 10%,var(--surface));color:var(--ink)}
 .offst.busy::before{content:"";display:inline-block;width:11px;height:11px;margin-right:8px;border-radius:50%;border:2px solid var(--g1);border-right-color:transparent;vertical-align:-1px;animation:spin .8s linear infinite}
 </style>
+<style id="skin38">
+main[data-view="progreso"]>.top{display:none!important}
+#wchart svg.spark{display:block;width:100%;height:64px;margin:12px 0 4px}
+.wg{max-height:190px}
+#avg .empty::before,#wcmp .empty::before{display:none!important}
+#avg .empty,#wcmp .empty{padding:10px 0!important;font-size:13.5px}
+.chart b::after{content:attr(data-l);position:absolute;right:0;top:-16px;font-size:10.5px;font-weight:600;color:var(--mute);background:var(--surface);padding:0 4px;border-radius:4px}
+.chart{height:150px!important}
+/* constancia */
+.hmap{display:flex;gap:6px}
+.hmd{display:grid;grid-template-rows:14px repeat(7,1fr);gap:4px;font-size:10px;color:var(--mute);font-weight:700}
+.hmd span{display:flex;align-items:center;height:100%}
+.hmd span:first-child{visibility:hidden}
+.hmg{flex:1;display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.hmc{display:grid;grid-template-rows:14px repeat(7,auto);gap:4px}
+.hmc em{font-style:normal;font-size:10px;color:var(--mute);white-space:nowrap;overflow:visible;text-transform:capitalize}
+.hx{display:block;aspect-ratio:1;width:100%;border:0;padding:0;border-radius:5px;background:color-mix(in srgb,var(--mute) 16%,transparent)}
+.hx.l1{background:color-mix(in srgb,#fbbf24 55%,transparent)}
+.hx.l2{background:color-mix(in srgb,var(--g1) 50%,transparent)}
+.hx.l3{background:linear-gradient(135deg,var(--g1),var(--g2))}
+.hx.lf{background:transparent;border:1px dashed color-mix(in srgb,var(--mute) 25%,transparent)}
+.hx.sel{outline:2px solid var(--ink);outline-offset:1px}
+.hml{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 4px;font-size:11.5px;color:var(--mute)}
+.hml span{display:inline-flex;align-items:center;gap:6px}.hml .hx{width:12px;height:12px;border-radius:3px}
+.hms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.hms div{text-align:center;padding:10px 4px;border-radius:14px;background:color-mix(in srgb,var(--g1) 8%,var(--surface));border:1px solid var(--line)}
+.hms b{display:block;font-size:22px;line-height:1.1}.hms small{font-size:11.5px;color:var(--mute)}
+</style>
 </head>
 <body>
 <main data-view="hoy">
@@ -723,7 +751,7 @@ main[data-view="hoy"]>.top,main[data-view="comidas"]>.top{display:none!important
     <div><button class="link" id="today">Hoy</button><button class="link tico" id="theme" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro u oscuro">🌓</button></div>
   </div>
 
-  <div id="wstrip" class="wstrip" data-pg="hoy comidas" role="tablist" aria-label="Días de la semana"></div>
+  <div id="wstrip" class="wstrip" data-pg="hoy comidas progreso" role="tablist" aria-label="Días de la semana"></div>
   <div id="banner" data-pg="hoy comidas"></div>
   <div id="welcome" data-pg="hoy"></div>
   <div id="wkrep" data-pg="hoy"></div>
@@ -754,6 +782,7 @@ main[data-view="hoy"]>.top,main[data-view="comidas"]>.top{display:none!important
   </section>
 
   <section class="card" data-pg="progreso" id="wcmp"></section>
+  <section class="card" data-pg="progreso" id="heat"></section>
   <section class="card" data-pg="progreso"><strong>Nutrientes de la semana</strong><p class="hint" style="margin:2px 0 0">Media diaria de los días completos de los últimos 7</p><div id="wkn"></div></section>
   <section class="card" data-pg="progreso"><strong>Evolución del peso</strong><div id="wgraph"></div></section>
   <section class="card" data-pg="progreso"><strong>Lo que más comes</strong><p class="hint" style="margin:2px 0 4px">Últimos 30 días, por calorías aportadas</p><div id="topf"></div></section>
@@ -872,7 +901,7 @@ main[data-view="hoy"]>.top,main[data-view="comidas"]>.top{display:none!important
     <p class="hint" id="stinfo"></p>
     <div id="snaps"></div>
   </details>
-  <p class="hint" data-pg="bib" style="text-align:center;margin-top:18px">Mi diario · versión 36</p>
+  <p class="hint" data-pg="bib" style="text-align:center;margin-top:18px">Mi diario · versión 37</p>
 </main>
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Añadir alimento"><div class="sp"><div class="shd"><button class="btn2" id="sback" data-sb="1" aria-label="Atrás">←</button><strong id="stitle"></strong><button class="btn2" data-sx="1" aria-label="Cerrar">✕</button></div><div id="sbody"></div></div></div>
 <nav id="tabs" aria-label="Navegación"><button data-sc="hoy" class="on"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><span>Hoy</span></button><button data-sc="comidas"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span>Diario</span></button><button data-sc="progreso"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><path d="M6.5 16v-4M11 16V8.5M15.5 16v-6M20 16V5"/></svg><span>Progreso</span></button><button data-sc="logros"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg><span>Logros</span></button><button data-sc="bib"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h3.5v15H5zM10.5 4.5H14v15h-3.5z"/><path d="m16 5.5 3.2-.8 2.6 14.1-3.2.7z"/></svg><span>Biblioteca</span></button></nav>
@@ -927,7 +956,7 @@ function render(){
     ${list.length?`<ul>${list.map((x,i)=>`<li><span class="fe">${fico(x.name)}</span><button class="einfo" data-info="${mi}:${i}" aria-label="Ver información nutricional de ${esc(x.name)}"><strong>${x.s==="ia"?"✨ ":""}${esc(x.name)}${x.g?` <span class="qty">· ${x.g}&nbsp;${x.u||"g"}</span>`:""}</strong><small><b class="kc">${Math.round(x.kcal)} kcal</b><i class="pp">P ${r(x.p)}</i><i class="cc">C ${r(x.c)}</i><i class="ff">G ${r(x.f)}</i></small></button><div>${x.q?"":`<button data-edit="${mi}:${i}" aria-label="Editar ${esc(x.name)}">✎</button>`}<button data-del="${mi}:${i}" aria-label="Quitar ${esc(x.name)}">×</button></div></li>`).join("")}</ul>`:`<p class="empty mempty">Sin alimentos todavía.</p>`}
     <div class="macts">${(()=>{const y=yMeal(m);return y.length?`<button class="btn2 copy" data-copy="${mi}" aria-label="Repetir ${esc(m.toLowerCase())} de ayer">↻ Como ayer · ${Math.round(sum(y).kcal)} kcal</button>`:""})()}${list.length?`<button class="btn2 copy" data-svo="${mi}">🍱 Guardar como habitual</button>`:""}</div>${list.length?`<div class="tpl" data-svr="${mi}" hidden><input data-tn="${mi}" placeholder="Nombre (ej. Desayuno de siempre)" maxlength="30" aria-label="Nombre de la comida habitual"><button class="go" data-sv="${mi}" style="padding:8px 14px">Guardar</button></div>`:""}
     </section>`}).join("");
-  wStrip();hMeals();renderLib();wCmp();chart();extras();renderMine();topFoods();sugg();cpDay();greet();weekNut();wGraph();cpTo();favCard();wkReport();game();
+  wStrip();heat();hMeals();renderLib();wCmp();chart();extras();renderMine();topFoods();sugg();cpDay();greet();weekNut();wGraph();cpTo();favCard();wkReport();game();
 }
 function wCmp(){const el=$("wcmp");if(!el)return;
   const span=o=>Array.from({length:7},(_,i)=>{const d=new Date(day+"T12:00:00");d.setDate(d.getDate()-o-i);return iso(d)});
@@ -936,6 +965,16 @@ function wCmp(){const el=$("wcmp");if(!el)return;
   if(A.n<2){el.innerHTML=`<strong>Esta semana frente a la anterior</strong><p class="empty" style="margin-top:8px">Necesito al menos 2 días completos en los últimos 7 para comparar.</p>`;return}
   const row=(l,k,u)=>{const a=A[k],b=B[k];if(a==null)return"";const dlt=b!=null&&B.n>=2?a-b:null;return`<tr><td>${l}</td><td><b>${Math.round(a)}</b> ${u}</td><td>${dlt==null?"–":`<span class="dl2">${dlt>0?"▲ +":dlt<0?"▼ ":""}${Math.round(dlt)} ${u}</span>`}</td></tr>`};
   el.innerHTML=`<strong>Esta semana frente a la anterior</strong><p class="hint" style="margin:2px 0 8px">Media de los días completos de los últimos 7 días (${A.n}) frente a los 7 anteriores (${B.n}).</p><table class="ntab cmp"><thead><tr><th></th><th>Media</th><th>Cambio</th></tr></thead><tbody>${row("Calorías","kcal","kcal")}${row("Proteínas","p","g")}${row("Hidratos","c","g")}${row("Grasas","f","g")}${row("Agua","agua","ml")}<tr><td>Días registrados</td><td><b>${A.reg}</b> de 7</td><td>${B.reg?`${A.reg-B.reg>0?"▲ +":A.reg-B.reg<0?"▼ ":""}${A.reg-B.reg}`:"–"}</td></tr></tbody></table>${B.n<2?'<p class="hint" style="margin:8px 0 0">La semana anterior tiene pocos días completos, así que no muestro cambios.</p>':""}`}
+function heat(){const el=$("heat");if(!el)return;const td=iso(new Date()),end=new Date(td+"T12:00:00");end.setDate(end.getDate()+(6-(end.getDay()+6)%7));
+  const W=12,cells=[];for(let i=W*7-1;i>=0;i--){const d=new Date(end);d.setDate(d.getDate()-i);cells.push(iso(d))}
+  const lv=k=>{if(k>td)return"f";const it=dayItems(k);if(!it.length)return"0";if(!dayOK(k))return"1";const kc=sum(it).kcal,g=gk(k);return Math.abs(kc-g)<=g*.1?"3":"2"};
+  let reg=0,best=0,run=0;const past=cells.filter(k=>k<=td);past.forEach(k=>{if(dayItems(k).length){reg++;run++;best=Math.max(best,run)}else run=0});
+  const cols=Array.from({length:W},(_,w)=>cells.slice(w*7,w*7+7));
+  const mo=cols.map((c,w)=>{const d=new Date(c[0]+"T12:00:00");return w===0||d.getDate()<=7?d.toLocaleDateString("es-ES",{month:"short"}).replace(".",""):""});
+  el.innerHTML=`<strong>Constancia</strong><p class="hint" style="margin:2px 0 10px">Últimas 12 semanas · toca un día para abrirlo</p>
+   <div class="hmap"><div class="hmd">${"LMXJVSD".split("").map((x,i)=>`<span>${i%2?"":x}</span>`).join("")}</div><div class="hmg">${cols.map((c,w)=>`<div class="hmc"><em>${mo[w]}</em>${c.map(k=>`<button class="hx l${lv(k)}${k===day?" sel":""}" data-go="${k}" data-gox="1" aria-label="${new Date(k+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})}"></button>`).join("")}</div>`).join("")}</div></div>
+   <div class="hml"><span><i class="hx l0"></i>Sin datos</span><span><i class="hx l1"></i>Pocos</span><span><i class="hx l2"></i>Completo</span><span><i class="hx l3"></i>En objetivo</span></div>
+   <div class="hms"><div><b>${reg}</b><small>días registrados</small></div><div><b>${streakN()}</b><small>racha actual</small></div><div><b>${best}</b><small>mejor racha</small></div></div>`}
 function wStrip(){const el=$("wstrip");if(!el)return;const b=new Date(day+"T12:00:00");b.setDate(b.getDate()-((b.getDay()+6)%7));const td=iso(new Date());
   const ml=b.toLocaleDateString("es-ES",{month:"long",year:"numeric"});
   el.innerHTML=`<div class="wsh"><button class="wsa" data-wk="-7" aria-label="Semana anterior">‹</button><label class="wsm">${ml.charAt(0).toUpperCase()+ml.slice(1)} <i>▾</i><input type="date" id="wdate" value="${day}" aria-label="Elegir fecha"></label>${day!==td?`<button class="wst" data-gotd="1">Hoy</button>`:""}<button class="wsa" data-wk="7" aria-label="Semana siguiente">›</button></div><div class="wsg">`+Array.from({length:7},(_,i)=>{const d=new Date(b);d.setDate(d.getDate()+i);const k=iso(d),it=dayItems(k),kc=sum(it).kcal,pc=Math.min(100,kc/gk(k)*100||0),st=dayOK(k)?"ok":it.length?"some":"";
@@ -947,7 +986,7 @@ function renderLib(){const fv=fav.map(find).filter(Boolean),hs=recent.map(find).
 function chart(){
   const days=Array.from({length:7},(_,i)=>{const d=new Date(day+"T12:00:00");d.setDate(d.getDate()-6+i);return iso(d)});
   const v=days.map(d=>Math.round(sum(dayItems(d)).kcal)),max=Math.max(gk()*1.3,...v);
-  $("chart").innerHTML=`<b style="bottom:calc(${gk()/max*100}% * .78 + 22px)"></b>`+days.map((d,i)=>`<div><span>${v[i]||""}</span><i class="${v[i]>gk(d)?"over":""}" style="height:calc(${v[i]/max*100}% * .78)"></i>${["D","L","M","X","J","V","S"][new Date(d+"T12:00:00").getDay()]}</div>`).join("");
+  $("chart").innerHTML=`<b data-l="Objetivo ${gk()}" style="bottom:calc(${gk()/max*100}% * .78 + 22px)"></b>`+days.map((d,i)=>`<div><span>${v[i]||""}</span><i class="${v[i]>gk(d)?"over":""}" style="height:calc(${v[i]/max*100}% * .78)"></i>${["D","L","M","X","J","V","S"][new Date(d+"T12:00:00").getDay()]}</div>`).join("");
   const cd=days.map((d,i)=>v[i]>0&&dayOK(d)),used=v.filter((x,i)=>cd[i]),ds=days.filter((d,i)=>cd[i]),A=["p","c","f"].reduce((o,k)=>(o[k]=ds.length?Math.round(ds.reduce((s,d)=>s+sum(dayItems(d))[k],0)/ds.length):0,o),{});
   {const inc=days.filter((d,i)=>v[i]>0&&!cd[i]).length,avg=used.length?Math.round(used.reduce((a,b)=>a+b,0)/used.length):0,ok=days.filter((d,i)=>cd[i]&&Math.abs(v[i]-gk(d))<=gk(d)*.1).length;
   $("avg").innerHTML=used.length?`<div><b>${avg}</b><small>kcal de media</small></div><div><b>${ok}/${used.length}</b><small>días en objetivo (±10%)</small></div><div><b>${Math.max(...v)}</b><small>día más alto</small></div><div><b>${A.p} g</b><small>proteína media</small></div><div><b>${A.c} g</b><small>hidratos medios</small></div><div><b>${A.f} g</b><small>grasa media</small></div>${inc?`<p class="hint" style="grid-column:1/-1;margin:2px 0 0">${inc} día${inc>1?"s":""} con pocos registros no cuenta${inc>1?"n":""} en las medias (menos de 3 alimentos o menos de la mitad de tus calorías).</p>`:""}`:"<p class=\"empty\">Aún no hay días completos esta semana.</p>"}
@@ -963,7 +1002,8 @@ function extras(){
   $("body").innerHTML=`<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="trn" style="width:auto" ${e.tipo==="e"?"checked":""}> Día de entreno${goals.extra?` (+${goals.extra} kcal)`:""}</label><p class="hint" style="margin:12px 0 0"><b>Pesaje semanal.</b> ${wstat()}</p>${wform()}<div id="wchart"></div><textarea id="nota" rows="2" placeholder="Nota del día (cómo te has sentido, si has comido fuera…)">${esc(e.nota||"")}</textarea>`;
   const pts=Object.keys(data).filter(k=>data[k].peso).sort().slice(-30);
   if(pts.length>1){const v=pts.map(k=>data[k].peso),mn=Math.min(...v),sp=Math.max(...v)-mn||1;
-    $("wchart").innerHTML=`<svg class="w" viewBox="0 0 300 100" preserveAspectRatio="none"><polyline fill="none" stroke="var(--kcal)" stroke-width="2" vector-effect="non-scaling-stroke" points="${v.map((x,i)=>`${i/(v.length-1)*300},${90-(x-mn)/sp*80}`).join(" ")}"/></svg><p class="hint">Peso: ${v[0]} kg → ${v[v.length-1]} kg (${pts.length} registros)${goals.peso?` · objetivo ${goals.peso} kg`:""}</p>`}
+    const gp=+goals.peso||0,lo=Math.min(mn,gp||mn),hi=Math.max(mn+sp,gp||0),sp2=hi-lo||1,yy=x=>52-(x-lo)/sp2*44;
+    $("wchart").innerHTML=`<svg class="w spark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="spg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--g1)" stop-opacity=".28"/><stop offset="1" stop-color="var(--g1)" stop-opacity="0"/></linearGradient></defs>${gp?`<line x1="0" x2="300" y1="${yy(gp)}" y2="${yy(gp)}" stroke="var(--mute)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>`:""}<polygon fill="url(#spg)" points="0,60 ${v.map((x,i)=>`${i/(v.length-1)*300},${yy(x)}`).join(" ")} 300,60"/><polyline fill="none" stroke="var(--g1)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${v.map((x,i)=>`${i/(v.length-1)*300},${yy(x)}`).join(" ")}"/></svg><p class="hint">Peso: ${v[0]} kg → ${v[v.length-1]} kg (${pts.length} registros)${goals.peso?` · objetivo ${goals.peso} kg`:""}</p>`}
   const m=new Date(day+"T12:00:00"),y=m.getFullYear(),mo=m.getMonth(),first=(new Date(y,mo,1).getDay()+6)%7,n=new Date(y,mo+1,0).getDate();
   $("mon").textContent=m.toLocaleDateString("es-ES",{month:"long",year:"numeric"});
   $("cal").innerHTML="LMXJVSD".split("").map(x=>`<small class="mute" style="text-align:center">${x}</small>`).join("")+"<span></span>".repeat(first)+Array.from({length:n},(_,i)=>{const d=iso(new Date(y,mo,i+1,12)),k=Math.round(sum(dayItems(d)).kcal);return `<button data-go="${d}" class="${k?(k>gk(d)?"over":"ok"):""} ${d===day?"sel":""}">${i+1}<br>${k||"·"}</button>`}).join("");
@@ -1649,8 +1689,8 @@ function weekNut(){
 function wGraph(){
   const ks=Object.keys(data).filter(k=>data[k].peso).sort().slice(-12),el=$("wgraph");
   if(ks.length<2){el.innerHTML='<p class="empty">Con dos pesajes verás aquí tu evolución.</p>';return}
-  const v=ks.map(k=>data[k].peso),mn=Math.min(...v),mx=Math.max(...v),sp=(mx-mn)||1,W=300,H=110,px=i=>10+i*(W-20)/(ks.length-1),py=x=>H-22-(x-mn)/sp*(H-44),pts=v.map((x,i)=>`${px(i)},${py(x)}`).join(" "),fm=k=>new Date(k+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"});
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="wg" role="img" aria-label="Evolución del peso"><polyline points="${px(0)},${H-18} ${pts} ${px(v.length-1)},${H-18}" fill="var(--g1)" fill-opacity=".12" stroke="none"/><polyline points="${pts}" fill="none" stroke="var(--g1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${v.map((x,i)=>`<circle cx="${px(i)}" cy="${py(x)}" r="${i===v.length-1?4.5:3}" fill="var(--g1)"/>`).join("")}<text x="10" y="${H-3}" font-size="9" fill="var(--mute)">${fm(ks[0])}</text><text x="${W-10}" y="${H-3}" font-size="9" fill="var(--mute)" text-anchor="end">${fm(ks[ks.length-1])}</text></svg><div class="wgs"><span>Mín ${r(mn)} kg</span><span>Último <b>${r(v[v.length-1])} kg</b></span><span>Máx ${r(mx)} kg</span></div>${wavg(v)}`}
+  const v=ks.map(k=>data[k].peso),gp=+goals.peso||0,mn=Math.min(...v),mx=Math.max(...v),lo=Math.min(mn,gp||mn),hi=Math.max(mx,gp||0),sp=(hi-lo)||1,W=300,H=120,px=i=>10+i*(W-20)/(ks.length-1),py=x=>H-22-(x-lo)/sp*(H-44),pts=v.map((x,i)=>`${px(i)},${py(x)}`).join(" "),fm=k=>new Date(k+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"});
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="wg" role="img" aria-label="Evolución del peso">${gp?`<line x1="10" x2="${W-10}" y1="${py(gp)}" y2="${py(gp)}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${W-10}" y="${py(gp)-5}" font-size="9" fill="var(--mute)" text-anchor="end">Objetivo ${String(gp).replace(".",",")} kg</text>`:""}<polyline points="${px(0)},${H-18} ${pts} ${px(v.length-1)},${H-18}" fill="var(--g1)" fill-opacity=".12" stroke="none"/><polyline points="${pts}" fill="none" stroke="var(--g1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${v.map((x,i)=>`<circle cx="${px(i)}" cy="${py(x)}" r="${i===v.length-1?4.5:3}" fill="var(--g1)"/>`).join("")}<text x="10" y="${H-3}" font-size="9" fill="var(--mute)">${fm(ks[0])}</text><text x="${W-10}" y="${H-3}" font-size="9" fill="var(--mute)" text-anchor="end">${fm(ks[ks.length-1])}</text></svg><div class="wgs"><span>Mín ${r(mn)} kg</span><span>Último <b>${r(v[v.length-1])} kg</b></span><span>Máx ${r(mx)} kg</span></div>${wavg(v)}`}
 function cpTo(){
   const t=new Date(day+"T12:00:00");t.setDate(t.getDate()+1);
   $("cpto").innerHTML=dayItems(day).length?`<section class="card"><strong>Copiar este día</strong><div class="tpl"><input type="date" id="cpd" value="${iso(t)}" aria-label="Fecha de destino"><button class="btn2" data-cpt="1">Copiar</button></div><p class="hint" style="margin-bottom:0">Se añade a lo que ya haya registrado ese día.</p></section>`:""}
