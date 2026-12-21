@@ -1,1 +1,86 @@
-{"id": "./", "name": "Mi diario de calorías", "short_name": "Mi diario", "description": "Calorías y macros por comidas", "lang": "es", "scope": "./", "start_url": "./?source=pwa", "display": "standalone", "orientation": "portrait", "background_color": "#08142b", "theme_color": "#08142b", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}], "shortcuts": [{"name": "Añadir alimento", "short_name": "Añadir", "url": "./?add=1", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]}]}
+{
+ "id": "/",
+ "name": "Mi diario de calorías",
+ "short_name": "Mi diario",
+ "description": "Calorías y macros por comidas: alimentos guardados, escáner de códigos, comidas habituales y progreso.",
+ "lang": "es-ES",
+ "dir": "ltr",
+ "start_url": "/?source=pwa",
+ "scope": "/",
+ "display": "standalone",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "orientation": "portrait",
+ "background_color": "#08142b",
+ "theme_color": "#08142b",
+ "categories": [
+  "health",
+  "food",
+  "lifestyle"
+ ],
+ "prefer_related_applications": false,
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "screenshot-hoy.png",
+   "sizes": "1080x2400",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Hoy: calorías, macros y comidas del día"
+  },
+  {
+   "src": "screenshot-diario.png",
+   "sizes": "1080x2400",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Diario: cada comida con su información nutricional"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Añadir alimento",
+   "short_name": "Añadir",
+   "url": "/?add=1",
+   "icons": [
+    {
+     "src": "icon-maskable-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}
