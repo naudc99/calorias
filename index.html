@@ -901,7 +901,7 @@ main[data-view="progreso"]>.top{display:none!important}
     <p class="hint" id="stinfo"></p>
     <div id="snaps"></div>
   </details>
-  <p class="hint" data-pg="bib" style="text-align:center;margin-top:18px">Mi diario · versión 37</p>
+  <p class="hint" data-pg="bib" style="text-align:center;margin-top:18px">Mi diario · versión 38</p>
 </main>
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Añadir alimento"><div class="sp"><div class="shd"><button class="btn2" id="sback" data-sb="1" aria-label="Atrás">←</button><strong id="stitle"></strong><button class="btn2" data-sx="1" aria-label="Cerrar">✕</button></div><div id="sbody"></div></div></div>
 <nav id="tabs" aria-label="Navegación"><button data-sc="hoy" class="on"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><span>Hoy</span></button><button data-sc="comidas"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span>Diario</span></button><button data-sc="progreso"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><path d="M6.5 16v-4M11 16V8.5M15.5 16v-6M20 16V5"/></svg><span>Progreso</span></button><button data-sc="logros"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg><span>Logros</span></button><button data-sc="bib"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h3.5v15H5zM10.5 4.5H14v15h-3.5z"/><path d="m16 5.5 3.2-.8 2.6 14.1-3.2.7z"/></svg><span>Biblioteca</span></button></nav>
@@ -1789,10 +1789,12 @@ async function syRest(method,qs,body,extra){
   const t=await syTok(),res=await fx(`${sy.url}/rest/v1/diario${qs}`,{method,headers:{apikey:sy.key,Authorization:"Bearer "+t,"Content-Type":"application/json",...(extra||{})},body:body?JSON.stringify(body):undefined});
   if(!res.ok){let m="";try{m=(await res.json()).message||""}catch(e){}throw new Error(res.status===404||/relation .*diario.* does not exist|could not find the table/i.test(m)?"La tabla «diario» no existe todavía. En Supabase abre SQL Editor, pega el archivo supabase-setup.sql y pulsa Run.":res.status===401||/jwt expired/i.test(m)?"La sesión ha caducado. Cierra sesión y vuelve a iniciarla.":res.status===403?"Supabase no deja guardar: faltan los permisos de la tabla. Vuelve a ejecutar supabase-setup.sql.":`Error ${res.status}${m?": "+m:""}`)}
   return res.json().catch(()=>null)}
+function tsN(t){if(!t)return NaN;return Date.parse(String(t).replace(" ","T").replace(/(\.\d{3})\d+/,"$1").replace(/\+00(:?00)?$/,"Z"))}
+function tsEq(a,b){if(!a||!b)return false;if(a===b)return true;const x=tsN(a),y=tsN(b);return Number.isFinite(x)&&Number.isFinite(y)&&Math.abs(x-y)<2}
 async function syPush(uid){
   const ts=new Date().toISOString(),v0=sy.dv;
-  await syRest("POST","?on_conflict=user_id",{user_id:uid,data:bkObj(),updated_at:ts},{Prefer:"resolution=merge-duplicates,return=minimal"});
-  sy.remote=ts;if(sy.dv===v0)sy.dirty=false;sy.last=Date.now();sySave();
+  const back=await syRest("POST","?on_conflict=user_id&select=updated_at",{user_id:uid,data:bkObj(),updated_at:ts},{Prefer:"resolution=merge-duplicates,return=representation"});
+  sy.remote=(Array.isArray(back)&&back[0]&&back[0].updated_at)||ts;if(sy.dv===v0)sy.dirty=false;sy.last=Date.now();sySave();
   syMsg("Sincronizado ✓ "+new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"}))}
 async function syPull(uid){
   const rows=await syRest("GET",`?select=data,updated_at&user_id=eq.${uid}`),r=rows&&rows[0];
@@ -1807,7 +1809,7 @@ async function syNow(manual){
     const uid=sy.ses.uid,rows=await syRest("GET",`?select=updated_at&user_id=eq.${uid}`),has=rows&&rows[0];
     const local=Object.keys(data).some(d=>dayItems(d).length)||custom.length>0;
     if(!has){if(local||manual===true)await syPush(uid);else syMsg("Conectado. Aún no hay nada que guardar.")}
-    else if(sy.remote&&has.updated_at===sy.remote){if(sy.dirty)await syPush(uid);else syMsg("Todo está sincronizado ✓")}
+    else if(sy.remote&&tsEq(has.updated_at,sy.remote)){if(sy.dirty)await syPush(uid);else syMsg("Todo está sincronizado ✓")}
     else if(!sy.dirty&&(!local||sy.remote))await syPull(uid);
     else syConflict();
   }catch(e){const t=e.message==="NET"||e.message==="TIMEOUT"?(manual?syExplain(e):"Sin conexión con Supabase. Se sincronizará más tarde."):/^(La |Supabase|Error|Inicia)/.test(e.message)?e.message:syExplain(e);manual?syErr(t):syMsg(t,"err")}
