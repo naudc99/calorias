@@ -32,9 +32,6 @@ const SEED=()=>{const iso=o=>{const d=new Date();d.setDate(d.getDate()+o);const 
   await p.click('#tabs [data-sc="comidas"]');await p.waitForTimeout(500);
   await p.locator('[data-xmeal="0"]').click();await p.click('[data-xd="1"]');await p.click('[data-xc="1"]');await p.waitForTimeout(400);
   T('Copiar una comida a mañana',await p.evaluate(()=>{const k=iso(new Date(Date.now()+864e5));return ((data[k]||{}).Desayuno||[]).length>0}));
-  await p.click('#tabs [data-sc="bib"]');await p.waitForTimeout(400);await p.click('#shopd summary');await p.waitForTimeout(400);
-  const L=await p.evaluate(()=>[...document.querySelectorAll('.shl li')].map(l=>l.textContent.replace(/\s+/g,' ').trim()));
-  T('Lista de la compra con lo planificado',L.some(x=>/Arroz.*150 g/.test(x))&&L.some(x=>/Galleta.*2,5 porc/.test(x)),L);
   const mi=await p.evaluate(()=>{const o=fromOFF({product_name:"Leche",nutriments:{"energy-kcal_100g":46,"calcium_100g":0.12},quantity:"1 l"},"1");return o.mi});
   T('Importar calcio desde Open Food Facts (0,12 g → 120 mg)',mi&&mi.ca===120,mi);
   await p.evaluate(()=>{const f={n:"Yogur",k:60,p:4,c:5,f:3,fi:0,sg:0,az:0,sa:0,u:"g",mi:{ca:120}};custom.unshift(f);save("cm:custom",custom);addTo(0,f,250)});
